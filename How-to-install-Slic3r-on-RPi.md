@@ -103,7 +103,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    fi
    git clone ${SLIC3R_REPO} ${SLIC3R_DIR}
    cd ${SLIC3R_DIR}
-   git checkout ${SLICER_VERSION}
+   git checkout ${SLIC3R_VERSION}
    sudo perl Build.PL
    ./slic3r.pl --help
    ```
