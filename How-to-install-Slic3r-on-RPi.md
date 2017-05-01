@@ -7,7 +7,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    2. Find the line that starts with `CONF_SWAPSIZE=`
    3. Change that line to `CONF_SWAPSIZE=1000`.
    4. `sudo reboot now` to reboot the system.
-1. Set up.  Use one of the configurations below as-is or modify.  Copy and paste the text into the RPi command line.
+1. Log in again. Use one of the configurations below as-is or modify.  Copy and paste the text into the RPi command line.
    * alexrj's slic3r, the original
      ```
      SLIC3R_REPO="https://github.com/alexrj/Slic3r.git"
@@ -31,7 +31,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
      YOUR_NAME="Your Name"
      YOUR_EMAIL="email address"
      ```
-3. Log in again and then copy and paste all of this:
+3. Copy and paste all of this:
    ```
    sudo apt-get update
    sudo apt-get install git libboost-all-dev libboost-geometry-utils-perl libboost-system-dev libboost-thread-dev git-core build-essential libgtk2.0-dev libwxgtk2.8-dev libwx-perl libmodule-build-perl libnet-dbus-perl cpanminus libextutils-cbuilder-perl gcc-4.7 g++-4.7 libwx-perl libperl-dev
