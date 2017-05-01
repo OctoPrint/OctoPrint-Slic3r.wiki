@@ -61,14 +61,14 @@ Description: parallelism library for C++ - development files
  This package includes the TBB headers, libs and pkg-config
 EOF
 
-cd $TBB_DIR/usr/local/lib
-cp $TBB_DIR/tbb-*/build/*_release/libtbb.so.2 .
+cd ${TBB_DIR}/usr/local/lib
+cp ${TBB_DIR}/tbb-*/build/*_release/libtbb.so.2 .
 ln -s libtbb.so.2 libtbb.so
 
-cd $TBB_DIR/tbb*/include
+cd ${TBB_DIR}/tbb*/include
 cp -r serial tbb ~/Downloads/libtbb-dev_4.5-1_armhf/usr/local/include
 
-cd $TBB_DIR/libtbb-dev_$TB_VERSION_armhf/usr/local/lib/pkgconfig
+cd ${TBB_DIR}/libtbb-dev_${TB_VERSION}_armhf/usr/local/lib/pkgconfig
 cat > tbb.pc << EOF
 # Manually added pkg-config file for tbb - START
 prefix=/usr/local
@@ -77,17 +77,17 @@ libdir=\${exec_prefix}/lib
 includedir=\${prefix}/include
 Name: tbb
 Description: thread building block
-Version: $TBB_VERSION
+Version: ${TBB_VERSION}
 Cflags: -I\${includedir} -DTBB_USE_GCC_BUILTINS=1 -D__TBB_64BIT_ATOMICS=0
 Libs: -L\${libdir} -ltbb
 # Manually added pkg-config file for tbb - END
 EOF
 
-cd $TBB_DIR
-sudo chown -R root:staff libtbb-dev_$TB_VERSION_armhf
-sudo dpkg-deb --build libtbb-dev_$TB_VERSION_armhf
+cd ${TBB_DIR}
+sudo chown -R root:staff libtbb-dev_${TB_VERSION}_armhf
+sudo dpkg-deb --build libtbb-dev_${TB_VERSION}_armhf
 
-sudo dpkg -i $TBB_DIR/libtbb-dev_$TB_VERSION_armhf.deb
+sudo dpkg -i ${TBB_DIR}/libtbb-dev_${TB_VERSION}_armhf.deb
 sudo ldconfig
 fi
 
