@@ -1,28 +1,31 @@
 # How to install Slic3r on RPi
 
-The latest versions of prusa3d Slic3r use [Intel Threading Building Blocks](https://www.threadingbuildingblocks.org/).  It you want to install [Prusa3d Slic3r](https://github.com/prusa3d/Slic3r) version 1.34 or later, you must follow those instructions.  The other instructions are for all other versions of Slic3r.
-
-## Installing Prusa3d Slic3r versions before 1.34 or any alexrj version of Slic3r.
-
 Follow these steps in order.  Some steps will take a long time depending on how fast your RPi is.  These steps assume that your RPi is connected to the network and you are logged in to it.
 
-1. Set up.  Use the defaults below or change them.  To use the latest TBB, find the latest Source (tar.gz) from the [TBB releases](https://github.com/01org/tbb/releases).  The version number should probably match the version of the release (the number after the "U").  Change the name and email if you want.
-```
-SLIC3R_REPO="https://github.com/alexrj/Slic3r.git"
-SLIC3R_VERSION="master"
-SLIC3R_DIR="~/slic3r"
-TBB_RELEASE="https://github.com/01org/tbb/archive/2017_U5.tar.gz"
-TBB_DIR="~/tbb"
-TBB_VERSION="5"
-YOUR_NAME="Your Name"
-YOUR_EMAIL="email address"
-```
-1. Increase swap size to 1000MB so that we have enough memory to compile.
+1. Set up.  Use one of the configurations below as-is or modify.  Copy and paste the text into the RPi command line.
+   * alexrj's slic3r, the original
+     ```
+     SLIC3R_REPO="https://github.com/alexrj/Slic3r.git"
+     SLIC3R_VERSION="master"
+     SLIC3R_DIR="~/slic3r"
+     ```
+  * pruda3d, version 1.33.8 (without Intel Threading Building Blocks)
+    ```
+    SLIC3R_REPO="https://github.com/alexrj/Slic3r.git"
+    SLIC3R_VERSION="master"
+    SLIC3R_DIR="~/slic3r"
+    TBB_RELEASE="https://github.com/01org/tbb/archive/2017_U5.tar.gz"
+    TBB_DIR="~/tbb"
+    TBB_VERSION="5"
+    YOUR_NAME="Your Name"
+    YOUR_EMAIL="email address"
+    ```
+2. Increase swap size to 1000MB so that we have enough memory to compile.
    1. `sudo nano /etc/dphys-swapfile`
    2. Find the line that starts with `CONF_SWAPSIZE=`
    3. Change that line to `CONF_SWAPSIZE=1000`.
    4. `sudo reboot now` to reboot the system.
-2. Log in again and then copy and paste all of this:
+3. Log in again and then copy and paste all of this:
 ```
 sudo apt-get update
 sudo apt-get install git libboost-all-dev libboost-geometry-utils-perl libboost-system-dev libboost-thread-dev git-core build-essential libgtk2.0-dev libwxgtk2.8-dev libwx-perl libmodule-build-perl libnet-dbus-perl cpanminus libextutils-cbuilder-perl gcc-4.7 g++-4.7 libwx-perl libperl-dev
@@ -93,5 +96,5 @@ fi
 
 sudo perl Build.PL
 ./slic3r.pl --help
-
+```
 If you see slic3r's help page, you have succeeded.
