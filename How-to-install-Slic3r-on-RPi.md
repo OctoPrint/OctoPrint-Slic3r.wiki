@@ -35,7 +35,9 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    ```
    sudo apt-get update
    sudo apt-get install git libboost-all-dev libboost-geometry-utils-perl libboost-system-dev libboost-thread-dev git-core build-essential libgtk2.0-dev libwxgtk2.8-dev libwx-perl libmodule-build-perl libnet-dbus-perl cpanminus libextutils-cbuilder-perl gcc-4.7 g++-4.7 libwx-perl libperl-dev
-   
+   ```
+Press Y to accept the new programs
+   ```
    if [ ! -z "${TBB_DIR}" ]; then
    mkdir -p ${TBB_DIR}
    cd ${TBB_DIR}
