@@ -22,7 +22,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
      ```
    * prusa3d, latest (with [Intel Threading Building Blocks](https://www.threadingbuildingblocks.org/)).
      ```
-     SLIC3R_REPO="https://github.com/alexrj/Slic3r.git"
+     SLIC3R_REPO="https://github.com/prusa3d/Slic3r.git"
      SLIC3R_VERSION="master"
      SLIC3R_DIR=~/Slic3r
      TBB_RELEASE="https://github.com/01org/tbb/archive/2017_U5.tar.gz"
