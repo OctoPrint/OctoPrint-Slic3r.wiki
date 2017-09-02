@@ -20,14 +20,25 @@ Follow these steps in order.  Some steps will take a long time depending on how 
      SLIC3R_VERSION="version_1.33.8"
      SLIC3R_DIR=~/Slic3r
      ```
+   * prusa3d, latest known working (with [Intel Threading Building Blocks](https://www.threadingbuildingblocks.org/)).
+     ```
+     SLIC3R_REPO="https://github.com/prusa3d/Slic3r.git"
+     SLIC3R_VERSION="version_1.36.2"
+     SLIC3R_DIR=~/Slic3r
+     TBB_RELEASE="https://github.com/01org/tbb/archive/2017_U7.tar.gz"
+     TBB_DIR=~/tbb
+     TBB_VERSION="7"
+     YOUR_NAME="Your Name"
+     YOUR_EMAIL="email address"
+     ```
    * prusa3d, latest (with [Intel Threading Building Blocks](https://www.threadingbuildingblocks.org/)).
      ```
      SLIC3R_REPO="https://github.com/prusa3d/Slic3r.git"
      SLIC3R_VERSION="master"
      SLIC3R_DIR=~/Slic3r
-     TBB_RELEASE="https://github.com/01org/tbb/archive/2017_U5.tar.gz"
+     TBB_RELEASE="https://github.com/01org/tbb/archive/2017_U7.tar.gz"
      TBB_DIR=~/tbb
-     TBB_VERSION="5"
+     TBB_VERSION="7"
      YOUR_NAME="Your Name"
      YOUR_EMAIL="email address"
      ```
@@ -104,7 +115,8 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    git clone ${SLIC3R_REPO} ${SLIC3R_DIR}
    cd ${SLIC3R_DIR}
    git checkout ${SLIC3R_VERSION}
-   sudo perl Build.PL
+   cpanm --local-lib=~/perl5 local::lib && eval $(perl -I ~/perl5/lib/perl5/ -Mlocal::lib)
+   perl Build.PL
    ./slic3r.pl --help
    ```
 
