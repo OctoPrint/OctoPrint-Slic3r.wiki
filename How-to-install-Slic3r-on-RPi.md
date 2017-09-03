@@ -115,8 +115,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    git clone ${SLIC3R_REPO} ${SLIC3R_DIR}
    cd ${SLIC3R_DIR}
    git checkout ${SLIC3R_VERSION}
-   cpanm --local-lib=~/perl5 local::lib && eval $(perl -I ~/perl5/lib/perl5/ -Mlocal::lib)
-   perl Build.PL
+   perl Build.PL --sudo
    ./slic3r.pl --help
    ```
 
