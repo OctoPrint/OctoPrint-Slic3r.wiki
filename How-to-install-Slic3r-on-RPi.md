@@ -20,7 +20,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
      SLIC3R_VERSION="version_1.33.8"
      SLIC3R_DIR=~/Slic3r
      ```
-   * prusa3d, latest known working (with [Intel Threading Building Blocks](https://www.threadingbuildingblocks.org/)).
+   * prusa3d, latest known working (with [Intel Threading Building Blocks](https://www.threadingbuildingblocks.org/)).  (You don't have to adjust name or email.)
      ```
      SLIC3R_REPO="https://github.com/prusa3d/Slic3r.git"
      SLIC3R_VERSION="version_1.36.2"
@@ -31,7 +31,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
      YOUR_NAME="Your Name"
      YOUR_EMAIL="email address"
      ```
-   * prusa3d, latest (with [Intel Threading Building Blocks](https://www.threadingbuildingblocks.org/)).
+   * prusa3d, latest (with [Intel Threading Building Blocks](https://www.threadingbuildingblocks.org/)).    (You don't have to adjust name or email.)
      ```
      SLIC3R_REPO="https://github.com/prusa3d/Slic3r.git"
      SLIC3R_VERSION="master"
@@ -48,6 +48,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    sudo apt-get install -y git libboost-all-dev libboost-geometry-utils-perl libboost-system-dev libboost-thread-dev git-core build-essential libgtk2.0-dev libwxgtk2.8-dev libwx-perl libmodule-build-perl libnet-dbus-perl cpanminus libextutils-cbuilder-perl gcc-4.7 g++-4.7 libwx-perl libperl-dev
 
    if [ ! -z "${TBB_DIR}" ]; then
+   rm -rf ${TBB_DIR}
    mkdir -p ${TBB_DIR}
    cd ${TBB_DIR}
    wget ${TBB_RELEASE}
