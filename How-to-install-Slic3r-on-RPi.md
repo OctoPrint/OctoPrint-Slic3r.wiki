@@ -115,6 +115,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    fi
    git clone ${SLIC3R_REPO} ${SLIC3R_DIR}
    cd ${SLIC3R_DIR}
+   git fetch ${SLIC3R_REPO}
    git checkout ${SLIC3R_VERSION}
    perl Build.PL --sudo
    ./slic3r.pl --help
