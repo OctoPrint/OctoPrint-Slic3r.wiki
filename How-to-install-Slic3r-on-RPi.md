@@ -23,11 +23,11 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    * prusa3d, latest known working (with [Intel Threading Building Blocks](https://www.threadingbuildingblocks.org/)).  (You don't have to adjust name or email.)
      ```
      SLIC3R_REPO="https://github.com/prusa3d/Slic3r.git"
-     SLIC3R_VERSION="version_1.36.2"
+     SLIC3R_VERSION="version_1.37.2"
      SLIC3R_DIR=~/Slic3r
-     TBB_RELEASE="https://github.com/01org/tbb/archive/2017_U7.tar.gz"
+     TBB_RELEASE="https://github.com/01org/tbb/archive/2018_U1.tar.gz"
      TBB_DIR=~/tbb
-     TBB_VERSION="7"
+     TBB_VERSION="2018.1"
      YOUR_NAME="Your Name"
      YOUR_EMAIL="email address"
      ```
@@ -45,7 +45,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
 3. Copy and paste all of this:
    ```
    sudo apt-get update
-   sudo apt-get install -y git libboost-all-dev libboost-geometry-utils-perl libboost-system-dev libboost-thread-dev git-core build-essential libgtk2.0-dev libwxgtk2.8-dev libwx-perl libmodule-build-perl libnet-dbus-perl cpanminus libextutils-cbuilder-perl gcc-4.7 g++-4.7 libwx-perl libperl-dev
+   sudo apt-get install -y git libboost-all-dev libboost-geometry-utils-perl libboost-system-dev libboost-thread-dev git-core build-essential libgtk2.0-dev libwxgtk2.8-dev libwx-perl libmodule-build-perl libnet-dbus-perl cpanminus libextutils-cbuilder-perl gcc-4.7 g++-4.7 libwx-perl libperl-dev libextutils-cppguess-perl
 
    if [ ! -z "${TBB_DIR}" ]; then
    rm -rf ${TBB_DIR}
@@ -118,6 +118,12 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    git fetch ${SLIC3R_REPO}
    git checkout ${SLIC3R_VERSION}
    perl Build.PL --sudo
+   mkdir build
+   cd build
+   cmake .. -DCMAKE_BUILD_TYPE=Release
+   make
+   ctest --verbose
+   cd ..
    ./slic3r.pl --help
    ```
 
