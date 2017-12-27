@@ -121,7 +121,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    mkdir build
    cd build
    cmake .. -DCMAKE_BUILD_TYPE=Release
-   make
+   make -j4
    ctest --verbose
    cd ..
    ./slic3r.pl --help
