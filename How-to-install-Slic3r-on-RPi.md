@@ -51,10 +51,10 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    sudo apt-get update
    sudo apt-get install -y git libboost-all-dev libboost-geometry-utils-perl libboost-system-dev libboost-thread-dev git-core build-essential libgtk2.0-dev libwxgtk2.8-dev libwx-perl libmodule-build-perl libnet-dbus-perl cpanminus libextutils-cbuilder-perl gcc-4.7 g++-4.7 libwx-perl libperl-dev libextutils-cppguess-perl
 
-```
+   ```
 3.2. compile TBB and create a package to install it in system
 
-```
+   ```
    if [ ! -z "${TBB_DIR}" ]; then
    rm -rf ${TBB_DIR}
    mkdir -p ${TBB_DIR}
@@ -121,10 +121,10 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    sudo dpkg -i ${TBB_DIR}/libtbb-dev_${TBB_VERSION}_armhf.deb
    sudo ldconfig
    fi
-```
+   ```
 3.3. compile Slic3r or Pursa
 
-```
+   ```
 
    git clone ${SLIC3R_REPO} ${SLIC3R_DIR}
    cd ${SLIC3R_DIR}
