@@ -5,7 +5,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
 1. Increase swap size to 1000MB so that we have enough memory to compile.
    1. Edit `/etc/dphys-swapfile` and change the swap file size to `CONF_SWAPSIZE=1000`.
 
-   `sudo sed -i'/^CONF_SWAPSIZE.*/s//CONF_SWAPSIZE=1000/' /etc/dphys-swapfile`
+   `sudo sed -i '/^CONF_SWAPSIZE.*/s//CONF_SWAPSIZE=1000/' /etc/dphys-swapfile`
 
    2. `sudo reboot now` to reboot the system.
 1. Log in again. Use one of the configurations below as-is or modify.  Copy and paste the text into the RPi command line.
