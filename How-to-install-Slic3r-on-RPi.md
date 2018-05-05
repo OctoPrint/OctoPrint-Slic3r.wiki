@@ -122,7 +122,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    sudo ldconfig
    fi
    ```
-3.3. compile Slic3r or Pursa
+3.3. compile Slic3r or Prusa
 
    ```
 
