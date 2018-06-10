@@ -24,11 +24,11 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    * prusa3d, latest known working (with [Intel Threading Building Blocks](https://www.threadingbuildingblocks.org/)).  (You don't have to adjust name or email.)
      ```
      SLIC3R_REPO="https://github.com/prusa3d/Slic3r.git"
-     SLIC3R_VERSION="version_1.37.2"
-     SLIC3R_DIR=~/Slic3r
-     TBB_RELEASE="https://github.com/01org/tbb/archive/2018_U1.tar.gz"
-     TBB_DIR=~/tbb
-     TBB_VERSION="2018.1"
+     SLIC3R_VERSION="version_1.39.2"
+     SLIC3R_DIR=~/Slic3r-1.39.2
+     TBB_RELEASE="https://github.com/01org/tbb/archive/2018_U4.tar.gz"
+     TBB_DIR=~/tbb-2018.4
+     TBB_VERSION="2018.4"
      YOUR_NAME="Your Name"
      YOUR_EMAIL="email address"
      ```
@@ -134,7 +134,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    mkdir build
    cd build
    cmake .. -DCMAKE_BUILD_TYPE=Release
-   make -j`nproc`
+   sudo make
    ctest --verbose
    cd ..
    ./slic3r.pl --help
