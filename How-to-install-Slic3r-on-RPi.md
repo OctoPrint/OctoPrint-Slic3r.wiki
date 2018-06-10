@@ -56,7 +56,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
 
    ```
    if [ ! -z "${TBB_DIR}" ]; then
-   rm -rf ${TBB_DIR}
+   sudo rm -rf ${TBB_DIR}
    mkdir -p ${TBB_DIR}
    cd ${TBB_DIR}
    wget ${TBB_RELEASE}
@@ -125,7 +125,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
 3.3. compile Slic3r or Prusa
 
    ```
-
+   sudo rm -rf ${SLIC3R_DIR}
    git clone ${SLIC3R_REPO} ${SLIC3R_DIR}
    cd ${SLIC3R_DIR}
    git fetch ${SLIC3R_REPO}
