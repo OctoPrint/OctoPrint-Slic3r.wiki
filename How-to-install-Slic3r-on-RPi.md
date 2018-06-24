@@ -7,6 +7,8 @@ Follow these steps in order.  Some steps will take a long time depending on how 
 
    `sudo sed -i '/^CONF_SWAPSIZE.*/s//CONF_SWAPSIZE=1000/' /etc/dphys-swapfile`
 
+      1a. Raspbian Stretch seems to require more memory to compile because of the different libraries and how our dependencies are satisfied. Try setting this to 2000 if the compile fails with errors like `internal compiler error: Killed (program cc1plus)`
+
    2. `sudo reboot now` to reboot the system.
 1. Log in again. Use one of the configurations below as-is or modify.  Copy and paste the text into the RPi command line.
    * alexrj's slic3r, the original
@@ -52,11 +54,22 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    sudo apt-get install -y git libboost-all-dev libboost-geometry-utils-perl libboost-system-dev libboost-thread-dev git-core build-essential libgtk2.0-dev libwxgtk2.8-dev libwx-perl libmodule-build-perl libnet-dbus-perl cpanminus libextutils-cbuilder-perl gcc-4.7 g++-4.7 libwx-perl libperl-dev libextutils-cppguess-perl libeigen3-dev libglew-dev libglewmx-dev cpanminus
 
    ```
+      3.1a. Raspbian Stretch will not accept this list as of June 24th, 2018. This may change in future. An alternate list of libraries has been found to work, however it will be necessary to install some dependencies directly into Perl using CPAN
+
+      ```
+      sudo apt-get install -y git libboost-all-dev libboost-geometry-utils-perl libboost-system-dev libboost-thread-dev git-core build-essential libwxgtk3.0-dev libgtk-3-dev libwx-perl libmodule-build-perl libnet-dbus-perl cpanminus gcc-4.7 g++-4.7 libwx-perl libperl-dev libextutils-cppguess-perl libeigen3-dev libglew-dev cpanminus
+      ```
+      Then
+      ```
+      sudo cpan ExtUtils::CBuilder ExtUtils::CppGuess Alien::wxWidgets CPAN::Mini  ExtUtils::XSpp::Cmd  ExtUtils::Typemaps::Basic
+      ```
+
 3.2. compile TBB and create a package to install it in system
 
    ```
    if [ ! -z "${TBB_DIR}" ]; then
    sudo rm -rf ${TBB_DIR}
+   fi
    mkdir -p ${TBB_DIR}
    cd ${TBB_DIR}
    wget ${TBB_RELEASE}
@@ -120,7 +133,6 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    
    sudo dpkg -i ${TBB_DIR}/libtbb-dev_${TBB_VERSION}_armhf.deb
    sudo ldconfig
-   fi
    ```
 3.3. compile Slic3r or Prusa
 
@@ -140,4 +152,4 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    ./slic3r.pl --help
    ```
 
-It will take a long time.  On RPi3, maybe 1-2 hours.  If you see slic3r's help page at the end, you have succeeded.
+It will take a long time.  On RPi3, maybe 1-2 hours.  If you see slic3r's help page at the end, you have succeeded. On RPi3B+ with Raspbian Stretch, it can take even longer, and even with more swap space, stopping the Octoprint server while compiling may be required to free up enough memory to complete.
