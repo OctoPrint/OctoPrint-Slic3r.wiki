@@ -147,7 +147,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    perl Build.PL --sudo
    mkdir build
    cd build
-   cmake ../src -DCMAKE_BUILD_TYPE=Release
+   cmake .. -DCMAKE_BUILD_TYPE=Release
    sudo make -j8
    ctest --verbose
    cd ..
@@ -155,3 +155,4 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    ```
 
 It will take a long time.  On RPi3, maybe 1-2 hours.  If you see slic3r's help page at the end, you have succeeded. On RPi3B+ with Raspbian Stretch, it can take even longer, and even with more swap space, stopping the Octoprint server while compiling may be required to free up enough memory to complete.
+If cmake fails, make sure to have it installed and you choose the folder in which the CMakeFile.txt is located. This file might be in the src/ directory.
