@@ -147,7 +147,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    perl Build.PL --sudo
    mkdir build
    cd build
-   cmake .. -DCMAKE_BUILD_TYPE=Release
+   cmake ../src -DCMAKE_BUILD_TYPE=Release
    sudo make -j8
    ctest --verbose
    cd ..
