@@ -147,7 +147,7 @@ Follow these steps in order.  Some steps will take a long time depending on how 
    perl Build.PL --sudo
    mkdir build
    cd build
-   cmake .. -DCMAKE_BUILD_TYPE=Release
+   cmake .. -DCMAKE_BUILD_TYPE=Release //-DSLIC3R_WX_STABLE=1 //maybe need to use this option by uncommenting
    sudo make -j2
    ctest --verbose
    cd ..
