@@ -1,5 +1,7 @@
 # How to install Slic3r on RPi
 
+On Raspbian 10 Buster, slic3r and slic3r-prusa are available in the apt repository and do not need to be built on the Pi. Continue below if you have older Raspbian or want to build from source anyway.
+
 Follow these steps in order.  Some steps will take a long time depending on how fast your RPi is.  These steps assume that your RPi is connected to the network and you are logged in to it.
 
 1. Increase swap size to 1000MB so that we have enough memory to compile.
